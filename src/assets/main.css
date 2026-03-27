@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply text-gray-800 bg-gray-50;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Dark scrollbar for dark panels */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full; background: rgba(255,255,255,.15); }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.25); }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-primary text-white hover:opacity-90 focus:ring-primary-500 shadow-md hover:shadow-glow active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-primary-700 border border-primary-200 hover:bg-primary-50 focus:ring-primary-300;
+  }
+  .btn-danger  { @apply btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-400 shadow-md; }
+  .btn-ghost   { @apply btn text-gray-600 hover:bg-gray-100 focus:ring-gray-300; }
+  .btn-lg      { @apply px-7 py-3.5 text-base rounded-2xl; }
+  .btn-sm      { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  /* Dark-surface button — for use on dark slides */
+  .btn-dark {
+    @apply btn bg-white/10 text-white border border-white/15 hover:bg-white/20 backdrop-blur-sm;
+  }
+
+  /* ── Forms ───────────────────────────────────── */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-800 placeholder-gray-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent hover:border-gray-300;
+  }
+  .form-label  { @apply block text-sm font-medium text-gray-700 mb-1.5; }
+  .form-group  { @apply flex flex-col gap-1.5; }
+
+  /* ── Cards ───────────────────────────────────── */
+  .card        { @apply bg-white rounded-2xl shadow-card border border-gray-100; }
+  .card-header { @apply px-6 py-4 border-b border-gray-100; }
+  .card-body   { @apply px-6 py-5; }
+
+  /* Dark card — sits on the dark canvas */
+  .card-dark {
+    background: #21213a;
+    border: 1px solid rgba(255,255,255,.08);
+    @apply rounded-2xl;
+  }
+
+  /* ── Badges ──────────────────────────────────── */
+  .badge         { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-primary { @apply badge bg-primary-100 text-primary-700; }
+  .badge-success { @apply badge bg-green-100 text-green-700; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-700; }
+  .badge-danger  { @apply badge bg-red-100 text-red-700; }
+  .badge-gray    { @apply badge bg-gray-100 text-gray-600; }
+
+  /* Dark-bg badges */
+  .badge-dark-success { @apply badge; background:rgba(34,197,94,.15); color:#4ade80; }
+  .badge-dark-warning { @apply badge; background:rgba(234,179,8,.12);  color:#facc15; }
+  .badge-dark-gray    { @apply badge; background:rgba(255,255,255,.08); color:rgba(255,255,255,.6); }
+
+  /* ── Glass — light version ───────────────────── */
+  .glass {
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.12);
+    @apply rounded-xl;
+  }
+
+  /* ── Gradient text ───────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-violet-400 bg-clip-text text-transparent;
+  }
+
+  /* ── Page container ──────────────────────────── */
+  .page-container {
+    @apply w-full px-4 sm:px-6 lg:px-10;
+    max-width: 1902px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── Stat icon ───────────────────────────────── */
+  .stat-icon { @apply w-12 h-12 rounded-2xl flex items-center justify-center text-xl shadow-sm; }
+
+  /* ── Icon utilities ──────────────────────────── */
+  .icon-box   { @apply w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0; }
+  .icon-box i { @apply text-lg; }
+}
+
+/* ── Transitions ─────────────────────────────────── */
+.fade-enter-active,  .fade-leave-active  { transition: opacity .3s ease; }
+.fade-enter-from,    .fade-leave-to      { opacity: 0; }
+.slide-up-enter-active { transition: all .4s cubic-bezier(.25,.46,.45,.94); }
+.slide-up-enter-from   { transform: translateY(24px); opacity: 0; }
+.scale-enter-active    { transition: all .3s cubic-bezier(.34,1.56,.64,1); }
+.scale-enter-from      { transform: scale(.85); opacity: 0; }
+
+/* ── Mentimeter dark canvas scrollbar ─────────────── */
+.dark-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,.03); }
+.dark-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); }
+
+/* ── Word cloud ────────────────────────────────────── */
+.word-cloud-word {
+  display: inline-block;
+  margin: 4px;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-weight: 700;
+  line-height: 1.5;
+  animation: wordPop .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes wordPop {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+
+/* ── Progress bar ──────────────────────────────────── */
+.progress-bar { transition: width .8s cubic-bezier(.4,0,.2,1); }
+
+/* ── Menti slide canvas — exact Mentimeter bg ──────── */
+.menti-canvas {
+  background: linear-gradient(160deg, #1a1033 0%, #0d0d1a 100%);
+}
+
+/* Slide thumbnail hover effect */
+.slide-thumb {
+  @apply rounded-xl overflow-hidden cursor-pointer border-2 transition-all duration-200;
+  border-color: transparent;
+}
+.slide-thumb:hover { border-color: rgba(124,58,237,.4); }
+.slide-thumb.active { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,.3); }
+
+/* Join code display — big, bold like Mentimeter */
+.session-code-display {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  letter-spacing: .15em;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #1a1033;
+}
